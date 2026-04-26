@@ -1,0 +1,14 @@
+local RunService = game:GetService("RunService")
+local player = game.Players.LocalPlayer
+
+local character = script.Parent
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+local spinning = true
+local speed = 10 -- higher = faster spin
+
+RunService.RenderStepped:Connect(function()
+	if spinning and hrp then
+		hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(speed), 0)
+	end
+end)
